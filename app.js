@@ -183,7 +183,11 @@ class EventManager {
     }
 
     saveEvents() {
-        localStorage.setItem('eventflow_events', JSON.stringify(this.events));
+        try {
+            localStorage.setItem('eventflow_events', JSON.stringify(this.events));
+        } catch (error) {
+            console.warn('Unable to save events', error);
+        }
     }
 
     // View Management

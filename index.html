@@ -30,7 +30,7 @@
                     </div>
                     <span class="logo-text">EventFlow</span>
                 </div>
-                <button class="sidebar-toggle" id="sidebarToggle">
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
@@ -104,7 +104,7 @@
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <div class="user-avatar">
-                        <span>JD</span>
+                        <span>AD</span>
                     </div>
                     <div class="user-info">
                         <span class="user-name">Ameendev</span>
@@ -119,7 +119,7 @@
             <!-- Top Header -->
             <header class="top-header">
                 <div class="header-left">
-                    <button class="menu-toggle" id="menuToggle">
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
@@ -133,13 +133,13 @@
                     </div>
                 </div>
                 <div class="header-right">
-                    <button class="header-btn" id="createEventBtn">
+                    <button type="button" class="header-btn" id="createEventBtn">
                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                             <path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
                         <span>Create Event</span>
                     </button>
-                    <button class="header-btn icon-only" id="notificationsBtn">
+                    <button type="button" class="header-btn icon-only" id="notificationsBtn" aria-label="View notifications">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M10 2a6 6 0 00-6 6v3l-2 2h16l-2-2V8a6 6 0 00-6-6z" stroke="currentColor" stroke-width="2"/>
                             <path d="M10 18a2 2 0 002-2H8a2 2 0 002 2z" fill="currentColor"/>
@@ -272,7 +272,7 @@
                     <div class="section-card">
                         <div class="section-header">
                             <h3>Recent Events</h3>
-                            <button class="btn-text" data-view="events">View All</button>
+                            <button type="button" class="btn-text" data-view="events">View All</button>
                         </div>
                         <div class="events-table-container">
                             <table class="events-table" id="recentEventsTable">
@@ -299,7 +299,7 @@
                             <h1 class="view-title">All Events</h1>
                             <p class="view-subtitle">Manage and organize your events</p>
                         </div>
-                        <button class="btn-primary" id="createEventBtn2">
+                        <button type="button" class="btn-primary" id="createEventBtn2">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                                 <path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                             </svg>
@@ -350,7 +350,7 @@
                         </div>
                         <h3>No events found</h3>
                         <p>Create your first event to get started</p>
-                        <button class="btn-primary" onclick="app.openModal()">Create Event</button>
+                        <button type="button" class="btn-primary" onclick="app.openModal()">Create Event</button>
                     </div>
                 </div>
 
@@ -362,13 +362,13 @@
                             <p class="view-subtitle">View and manage your events by date</p>
                         </div>
                         <div class="calendar-nav">
-                            <button class="btn-icon" id="prevMonth">
+                            <button type="button" class="btn-icon" id="prevMonth" aria-label="Previous month">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                                     <path d="M12 15l-5-5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </button>
                             <span class="calendar-month" id="calendarMonth">March 2024</span>
-                            <button class="btn-icon" id="nextMonth">
+                            <button type="button" class="btn-icon" id="nextMonth" aria-label="Next month">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                                     <path d="M8 15l5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
@@ -487,7 +487,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2 id="modalTitle">Create New Event</h2>
-                <button class="modal-close" id="modalClose">
+                <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
@@ -559,7 +559,7 @@
         <div class="modal-content large">
             <div class="modal-header">
                 <h2>Event Details</h2>
-                <button class="modal-close" id="detailsModalClose">
+                <button type="button" class="modal-close" id="detailsModalClose" aria-label="Close modal">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
