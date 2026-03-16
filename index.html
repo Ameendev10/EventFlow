@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventFlow - Professional Event Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#logoGradient)"/>
+                            <path d="M8 12h16M8 16h16M8 20h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0" y1="0" x2="32" y2="32">
+                                    <stop offset="0%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">EventFlow</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Main</span>
+                    <ul class="nav-list">
+                        <li class="nav-item active" data-view="dashboard">
+                            <a href="#" class="nav-link">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <rect x="2" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                    <rect x="11" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                    <rect x="2" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                    <rect x="11" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-view="events">
+                            <a href="#" class="nav-link">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M6 2v4M14 2v4M2 10h16" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Events</span>
+                                <span class="nav-badge" id="eventCount">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-view="calendar">
+                            <a href="#" class="nav-link">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M6 2v4M14 2v4" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="7" cy="12" r="1" fill="currentColor"/>
+                                    <circle cx="10" cy="12" r="1" fill="currentColor"/>
+                                    <circle cx="13" cy="12" r="1" fill="currentColor"/>
+                                </svg>
+                                <span>Calendar</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">Management</span>
+                    <ul class="nav-list">
+                        <li class="nav-item" data-view="attendees">
+                            <a href="#" class="nav-link">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 12a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2 18c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Attendees</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-view="analytics">
+                            <a href="#" class="nav-link">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M2 10h4v8H2zM8 6h4v12H8zM14 2h4v16h-4z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <span>JD</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Ameendev</span>
+                        <span class="user-role">Event Organizer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <div class="search-box">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                            <path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" placeholder="Search events, attendees..." id="globalSearch">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" id="createEventBtn">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Create Event</span>
+                    </button>
+                    <button class="header-btn icon-only" id="notificationsBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2a6 6 0 00-6 6v3l-2 2h16l-2-2V8a6 6 0 00-6-6z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 18a2 2 0 002-2H8a2 2 0 002 2z" fill="currentColor"/>
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Views -->
+            <div class="content-area">
+                <!-- Dashboard View -->
+                <div class="view active" id="dashboardView">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Dashboard</h1>
+                            <p class="view-subtitle">Welcome back! Here's what's happening with your events.</p>
+                        </div>
+                        <div class="date-filter">
+                            <select id="dashboardPeriod">
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M8 2v4M16 2v4M3 10h18" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="totalEvents">0</span>
+                                <span class="stat-label">Total Events</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>+12%</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="totalAttendees">0</span>
+                                <span class="stat-label">Total Attendees</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>+8%</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="upcomingEvents">0</span>
+                                <span class="stat-label">Upcoming Events</span>
+                            </div>
+                            <div class="stat-trend neutral">
+                                <span>This week</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="avgAttendance">0%</span>
+                                <span class="stat-label">Avg. Attendance</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>+5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Event Activity</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="dot blue"></span>Created</span>
+                                    <span class="legend-item"><span class="dot green"></span>Attendees</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="activityChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Events by Category</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Events -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3>Recent Events</h3>
+                            <button class="btn-text" data-view="events">View All</button>
+                        </div>
+                        <div class="events-table-container">
+                            <table class="events-table" id="recentEventsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Event Name</th>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Attendees</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events View -->
+                <div class="view" id="eventsView">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">All Events</h1>
+                            <p class="view-subtitle">Manage and organize your events</p>
+                        </div>
+                        <button class="btn-primary" id="createEventBtn2">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Create Event
+                        </button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <div class="search-input">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <input type="text" placeholder="Search events..." id="eventSearch">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="conference">Conference</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="meetup">Meetup</option>
+                                <option value="party">Party</option>
+                                <option value="webinar">Webinar</option>
+                            </select>
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="ongoing">Ongoing</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Events Grid -->
+                    <div class="events-grid" id="eventsGrid"></div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="eventsEmptyState" style="display: none;">
+                        <div class="empty-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <rect x="8" y="12" width="48" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 8v8M44 8v8M8 24h48" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>No events found</h3>
+                        <p>Create your first event to get started</p>
+                        <button class="btn-primary" onclick="app.openModal()">Create Event</button>
+                    </div>
+                </div>
+
+                <!-- Calendar View -->
+                <div class="view" id="calendarView">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Calendar</h1>
+                            <p class="view-subtitle">View and manage your events by date</p>
+                        </div>
+                        <div class="calendar-nav">
+                            <button class="btn-icon" id="prevMonth">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M12 15l-5-5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <span class="calendar-month" id="calendarMonth">March 2024</span>
+                            <button class="btn-icon" id="nextMonth">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M8 15l5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-container">
+                        <div class="calendar-grid" id="calendarGrid">
+                            <div class="calendar-weekday">Sun</div>
+                            <div class="calendar-weekday">Mon</div>
+                            <div class="calendar-weekday">Tue</div>
+                            <div class="calendar-weekday">Wed</div>
+                            <div class="calendar-weekday">Thu</div>
+                            <div class="calendar-weekday">Fri</div>
+                            <div class="calendar-weekday">Sat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendees View -->
+                <div class="view" id="attendeesView">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Attendees</h1>
+                            <p class="view-subtitle">Manage your event attendees</p>
+                        </div>
+                    </div>
+
+                    <div class="attendees-stats">
+                        <div class="attendee-stat-card">
+                            <span class="stat-number" id="totalAttendees2">0</span>
+                            <span class="stat-label">Total Attendees</span>
+                        </div>
+                        <div class="attendee-stat-card">
+                            <span class="stat-number" id="confirmedCount">0</span>
+                            <span class="stat-label">Confirmed</span>
+                        </div>
+                        <div class="attendee-stat-card">
+                            <span class="stat-number" id="pendingCount">0</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                        <div class="attendee-stat-card">
+                            <span class="stat-number" id="declinedCount">0</span>
+                            <span class="stat-label">Declined</span>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3>All Attendees</h3>
+                            <div class="search-input small">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M11 11l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <input type="text" placeholder="Search attendees..." id="attendeeSearch">
+                            </div>
+                        </div>
+                        <div class="attendees-list" id="attendeesList"></div>
+                    </div>
+                </div>
+
+                <!-- Analytics View -->
+                <div class="view" id="analyticsView">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Analytics</h1>
+                            <p class="view-subtitle">Insights and performance metrics</p>
+                        </div>
+                        <div class="date-filter">
+                            <select id="analyticsPeriod">
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                                <option value="365">Last year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card large">
+                            <h3>Attendance Over Time</h3>
+                            <div class="chart-container">
+                                <canvas id="attendanceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h3>Event Categories</h3>
+                            <div class="chart-container">
+                                <canvas id="categoryPieChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h3>RSVP Status</h3>
+                            <div class="chart-container">
+                                <canvas id="rsvpChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card full">
+                            <h3>Top Performing Events</h3>
+                            <div class="top-events-list" id="topEventsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create/Edit Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Event</h2>
+                <button class="modal-close" id="modalClose">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <form class="modal-body" id="eventForm">
+                <input type="hidden" id="eventId">
+                
+                <div class="form-group">
+                    <label for="eventName">Event Name *</label>
+                    <input type="text" id="eventName" required placeholder="Enter event name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date *</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time *</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCategory">Category *</label>
+                    <select id="eventCategory" required>
+                        <option value="">Select category</option>
+                        <option value="conference">Conference</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="meetup">Meetup</option>
+                        <option value="party">Party</option>
+                        <option value="webinar">Webinar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" placeholder="Enter location or 'Online'">
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="3" placeholder="Enter event description"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventCapacity">Capacity</label>
+                        <input type="number" id="eventCapacity" min="1" placeholder="Unlimited">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventPrice">Price ($)</label>
+                        <input type="number" id="eventPrice" min="0" step="0.01" placeholder="Free">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Event Details</h2>
+                <button class="modal-close" id="detailsModalClose">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="eventDetailsContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
